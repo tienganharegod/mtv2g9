@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Tiếng Anh - Ms Lê Hằng English</title>
+    <!-- Google Fonts: Nunito & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== RESET & BASE STYLES ==================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', 'Quicksand', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            padding: 20px 12px;
+            color: #2d3436;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Gradient Background Animation */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Fun Pattern Background */
+        .bg-patterns {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><path fill="%23FFFFFF" d="M20,20 L25,10 L30,20 L40,25 L30,30 L25,40 L20,30 L10,25 Z M80,80 C85,70 95,70 100,80 C105,90 90,105 80,95 C70,105 55,90 60,80 C65,70 75,70 80,80 Z M90,20 A10,10 0 1,1 70,20 A10,10 0 1,1 90,20 Z"/></svg>');
+            animation: floatingPattern 25s linear infinite;
+        }
+
+        @keyframes floatingPattern {
+            0% { background-position: 0 0; }
+            100% { background-position: 500px 1000px; }
+        }
+
+        /* Container Main */
+        .main-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==================== HEADER & WARNING BANNER ==================== */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .teacher-badge {
+            display: inline-block;
+            background: #ffffff;
+            color: #8854C0;
+            font-size: 0.95rem;
+            font-weight: 900;
+            padding: 6px 16px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border: 2px solid #8854C0;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .warning-box {
+            background: #FFF9E6;
+            border: 3px dashed #FDCB6E;
+            border-radius: 20px;
+            padding: 16px 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .warning-title {
+            color: #d63031;
+            font-size: 1.1rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .warning-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #2d3436;
+            font-weight: 700;
+        }
+
+        .warning-highlight {
+            color: #d63031;
+            font-weight: 900;
+            margin-top: 6px;
+            display: block;
+        }
+
+        .warning-footer {
+            display: inline-block;
+            margin-top: 8px;
+            background: #ffeaa7;
+            color: #d63031;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-style: italic;
+        }
+
+        /* ==================== QUESTION CARDS ==================== */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            border: 4px solid #ffffff;
+            transition: transform 0.2s ease;
+        }
+
+        .section-header {
+            background: #8854C0;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .question-number {
+            background: #8854C0;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 1rem;
+            padding: 6px 14px;
+            border-radius: 14px;
+            box-shadow: 0 4px 0 #5c328b;
+            white-space: nowrap;
+        }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #2d3436;
+            line-height: 1.5;
+        }
+
+        .question-title u {
+            color: #d63031;
+            text-decoration-color: #d63031;
+            text-decoration-thickness: 3px;
+            font-weight: 900;
+        }
+
+        /* Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        @media(min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* 3D Duolingo Style Buttons */
+        .option-btn {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-bottom: 6px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 14px 18px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #334155;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            outline: none;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-bottom-width: 8px;
+            background: #f8fafc;
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 3px;
+        }
+
+        /* Option Colors */
+        .option-btn.correct {
+            background: #e6f4ea !important;
+            border-color: #00D26A !important;
+            border-bottom-color: #00a854 !important;
+            color: #0d652d !important;
+        }
+
+        .option-btn.wrong {
+            background: #fce8e6 !important;
+            border-color: #FF4757 !important;
+            border-bottom-color: #c0392b !important;
+            color: #a50e0e !important;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        /* ==================== EXPLANATION BOX ==================== */
+        .explanation-box {
+            display: none;
+            margin-top: 20px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-left: 6px solid #8854C0;
+            border-radius: 18px;
+            padding: 18px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-title {
+            font-size: 1rem;
+            font-weight: 900;
+            color: #8854C0;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .exp-section {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .exp-section-title {
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .exp-list {
+            list-style: none;
+            padding-left: 8px;
+        }
+
+        .exp-list li {
+            margin-bottom: 4px;
+        }
+
+        /* ==================== SUBMIT & RESULT POPUP ==================== */
+        .submit-container {
+            text-align: center;
+            margin: 35px 0 50px 0;
+        }
+
+        .btn-submit {
+            background: #00C9A7;
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 900;
+            padding: 16px 48px;
+            border: none;
+            border-bottom: 6px solid #00967d;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 201, 167, 0.3);
+            transition: all 0.15s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            border-bottom-width: 8px;
+            background: #00dbb7;
+        }
+
+        .btn-submit:active {
+            transform: translateY(2px);
+            border-bottom-width: 3px;
+        }
+
+        /* Modal Popup */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 32px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            border: 6px solid #FDCB6E;
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .modal-score {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #8854C0;
+            margin-bottom: 12px;
+        }
+
+        .modal-message {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #2d3436;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 16px;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .btn-close {
+            background: #8854C0;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 800;
+            padding: 12px 32px;
+            border: none;
+            border-bottom: 5px solid #5c328b;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-close:hover {
+            background: #9964d4;
+        }
+
+        /* Canvas Confetti */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-patterns"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="main-wrapper">
+        <!-- HEADER -->
+        <header>
+            <div class="teacher-badge">Giáo viên tạo: Ms Lê Hằng English</div>
+            
+            <div class="warning-box">
+                <div class="warning-title">
+                    <span>⚠️</span> LỜI NHẮC CỰC KỲ QUAN TRỌNG <span>⚠️</span>
+                </div>
+                <div class="warning-text">
+                    Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.
+                </div>
+                <div class="warning-highlight">
+                    Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!
+                </div>
+                <div class="warning-footer">* Kéo tới đâu, làm tới đó! *</div>
+            </div>
+        </header>
+
+        <!-- QUIZ CONTAINER -->
+        <main class="quiz-container" id="quiz-container">
+            <!-- Questions rendered by JavaScript -->
+        </main>
+
+        <!-- SUBMIT BUTTON -->
+        <div class="submit-container">
+            <button class="btn-submit" onclick="submitQuiz()">Nộp Bài 🎉</button>
+        </div>
+    </div>
+
+    <!-- EVALUATION MODAL -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-card">
+            <div class="modal-icon" id="modal-icon">🏆</div>
+            <div class="modal-score" id="modal-score">0 / 0</div>
+            <div class="modal-message" id="modal-message"></div>
+            <button class="btn-close" onclick="closeModal()">Đóng & Xem Lại Bài</button>
+        </div>
+    </div>
+
+    <script>
+        /* ==================== WEB AUDIO API (SOUND EFFECTS) ==================== */
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioCtx();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            initAudio();
+            if (!audioCtx) return;
+
+            if (type === 'correct') {
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = 'sine';
+                
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.25); // C6
+                
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            } else {
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                
+                osc.frequency.setValueAtTime(280, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(200, audioCtx.currentTime + 0.15);
+                osc.frequency.setValueAtTime(140, audioCtx.currentTime + 0.3);
+                
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.45);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.45);
+            }
+        }
+
+        /* ==================== CANVAS CONFETTI ENGINE ==================== */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function triggerConfetti() {
+            particles = [];
+            const colors = ['#8854C0', '#FDCB6E', '#00C9A7', '#FF7675', '#00D26A', '#74b9ff'];
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: window.innerWidth / 2,
+                    y: window.innerHeight / 2,
+                    vx: (Math.random() - 0.5) * 18,
+                    vy: (Math.random() - 0.5) * 18 - 4,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 1
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+            particles.forEach(p => {
+                if (p.life > 0) {
+                    active = true;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.3;
+                    p.life -= 0.025;
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+            if (active) requestAnimationFrame(animateConfetti);
+        }
+
+        /* ==================== QUIZ DATASET ==================== */
+        const quizData = [
+            {
+                id: 5,
+                section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+                question: "Question 5. A research team has decided ______ a study on traditional games played by children in Viet Nam in the past.",
+                options: [
+                    "to do",
+                    "in doing",
+                    "doing",
+                    "to doing"
+                ],
+                correctIndex: 0, // "to do"
+                translation: "Một đội nghiên cứu đã quyết định thực hiện một nghiên cứu về các trò chơi dân gian do trẻ em ở Việt Nam chơi trong quá khứ.",
+                optionsDetail: [
+                    "A. to do (v): thực hiện (đạng động từ nguyên mẫu có to)",
+                    "B. in doing (prep + V-ing): sai cấu trúc đi kèm sau decide",
+                    "C. doing (V-ing): thực hiện (dạng danh động từ)",
+                    "D. to doing (prep + V-ing): sai cấu trúc"
+                ],
+                whyCorrect: "Cấu trúc 'decide to do something' (quyết định làm việc gì). Sau 'decide' luôn sử dụng động từ nguyên mẫu có 'to' (to V). Đồng thời đi với 'a study' ta dùng động từ 'do' (do a study: thực hiện nghiên cứu).",
+                whyWrong: "Các phương án B, C, D đều vi phạm cấu trúc ngữ pháp 'decide + to V'."
+            },
+            {
+                id: 6,
+                section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+                question: "Question 6. Artisans are ______ a project to protect local handicrafts from being lost to modernization.",
+                options: [
+                    "taking part",
+                    "passing down",
+                    "carrying out",
+                    "getting around"
+                ],
+                correctIndex: 2, // "carrying out"
+                translation: "Các nghệ nhân đang tiến hành một dự án nhằm bảo vệ các sản phẩm thủ công mỹ nghệ địa phương khỏi nguy cơ bị mai một bởi sự hiện đại hóa.",
+                optionsDetail: [
+                    "A. taking part (phr v): tham gia (thiếu giới từ 'in')",
+                    "B. passing down (phr v): truyền lại (cho thế hệ sau)",
+                    "C. carrying out (phr v): thực hiện, tiến hành (dự án, kế hoạch)",
+                    "D. getting around (phr v): đi lại, lẩn tránh"
+                ],
+                whyCorrect: "Cụm động từ 'carry out a project' có nghĩa là tiến hành/thực hiện một dự án, hoàn toàn phù hợp về mặt ngữ nghĩa trong câu.",
+                whyWrong: "A thiếu 'in' (take part in); B (pass down) mang nghĩa truyền lại; D (get around) mang nghĩa đi lại xung quanh, không kết hợp với 'a project'."
+            },
+            {
+                id: 7,
+                section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+                question: "Question 7. If you get access to its website, you ______ useful information about the cooking course.",
+                options: [
+                    "would find",
+                    "have found",
+                    "will be found",
+                    "may find"
+                ],
+                correctIndex: 3, // "may find"
+                translation: "Nếu bạn truy cập vào trang web của nó, bạn có thể tìm thấy thông tin hữu ích về khóa học nấu ăn.",
+                optionsDetail: [
+                    "A. would find (v): dùng trong câu điều kiện loại 2",
+                    "B. have found (v): thì hiện tại hoàn thành",
+                    "C. will be found (v): sẽ được tìm thấy (dạng bị động)",
+                    "D. may find (v): có thể tìm thấy (chỉ khả năng trong tương lai ở câu điều kiện loại 1)"
+                ],
+                whyCorrect: "Mệnh đề 'If' chia ở Hiện tại đơn ('get access') -> Câu điều kiện loại 1 chỉ khả năng có thể xảy ra ở hiện tại/tương lai. Mệnh đề chính có dạng: S + will / may / can + V-bare. 'You may find' phù hợp về cả ngữ pháp lẫn nghĩa chủ động.",
+                whyWrong: "A dùng cho điều kiện loại 2 trái thực tế; B sai cấu trúc điều kiện loại 1; C là dạng bị động (trong khi chủ ngữ 'you' cần dạng chủ động 'tìm thấy')."
+            },
+            {
+                id: 8,
+                section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+                question: "Question 8. Many parents often ______ the needs of their families ahead of their own, ensuring their children have everything they need to thrive and succeed.",
+                options: [
+                    "make",
+                    "put",
+                    "support",
+                    "carry"
+                ],
+                correctIndex: 1, // "put"
+                translation: "Nhiều bậc cha mẹ thường đặt nhu cầu của gia đình lên trước nhu cầu của bản thân, đảm bảo con cái có mọi thứ để phát triển và thành công.",
+                optionsDetail: [
+                    "A. make (v): làm, tạo ra",
+                    "B. put (v): đặt, để",
+                    "C. support (v): hỗ trợ, ủng hộ",
+                    "D. carry (v): mang, vác"
+                ],
+                whyCorrect: "Sử dụng kết hợp từ (collocation): 'put something ahead of something' có nghĩa là đặt cái gì lên trên/trước cái gì (ưu tiên cái gì hơn).",
+                whyWrong: "Các động từ make, support, carry không kết hợp với 'ahead of' để tạo thành nghĩa ưu tiên nhu cầu."
+            },
+            {
+                id: 9,
+                section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+                question: "Question 9. We are trying to learn the lyrics of these songs ______ before our performance.",
+                options: [
+                    "in heart",
+                    "with memory",
+                    "with care",
+                    "by rote"
+                ],
+                correctIndex: 3, // "by rote"
+                translation: "Chúng tôi đang cố gắng học thuộc lòng lời của những bài hát này trước buổi biểu diễn của mình.",
+                optionsDetail: [
+                    "A. in heart (sai cụm từ, chuẩn phải là 'by heart')",
+                    "B. with memory (sai cụm từ)",
+                    "C. with care (adv): một cách cẩn thận",
+                    "D. by rote (idiom): học thuộc lòng, học vẹt"
+                ],
+                whyCorrect: "Thành ngữ 'learn something by rote' có nghĩa là học thuộc lòng/học vẹt bằng cách lặp đi lặp lại nhiều lần.",
+                whyWrong: "A sai vì thành ngữ đúng phải là 'by heart' (không dùng 'in heart'); B và C không phải cụm cố định mang nghĩa học thuộc lời bài hát."
+            },
+            {
+                id: 10,
+                section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+                question: "Question 10. Studying ______ events can provide valuable insights into our present and future.",
+                options: [
+                    "historical",
+                    "history",
+                    "historic",
+                    "historically"
+                ],
+                correctIndex: 0, // "historical"
+                translation: "Việc nghiên cứu các sự kiện lịch sử có thể cung cấp những hiểu biết quý giá về hiện tại và tương lai của chúng ta.",
+                optionsDetail: [
+                    "A. historical (adj): liên quan đến lịch sử, thuộc về quá khứ",
+                    "B. history (n): lịch sử",
+                    "C. historic (adj): mang tính lịch sử, trọng đại",
+                    "D. historically (adv): về mặt lịch sử"
+                ],
+                whyCorrect: "Trước danh từ 'events' cần một tính từ. Cụm từ 'historical events' dùng để chỉ các sự kiện đã diễn ra trong quá khứ/thuộc về lịch sử.",
+                whyWrong: "B là danh từ; D là trạng từ; C (historic) dùng cho những sự kiện cực kỳ quan trọng, có tính bước ngoặt lịch sử chứ không mang nghĩa bao hàm chung các sự kiện trong quá khứ."
+            },
+            {
+                id: 11,
+                section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+                question: "Question 11. As the ______ for the project was coming closer, the students started to feel a little nervous.",
+                options: [
+                    "task",
+                    "due date",
+                    "routine",
+                    "review"
+                ],
+                correctIndex: 1, // "due date"
+                translation: "Khi hạn nộp dự án đến gần, các học sinh bắt đầu cảm thấy một chút lo lắng.",
+                optionsDetail: [
+                    "A. task (n): nhiệm vụ, bài tập",
+                    "B. due date (n): hạn chót, ngày hạn nộp",
+                    "C. routine (n): thói quen hàng ngày",
+                    "D. review (n): sự đánh giá, ôn tập"
+                ],
+                whyCorrect: "Cụm danh từ 'due date' (hạn chót) kết hợp với 'coming closer' (đang đến gần) thể hiện thời hạn nộp bài sắp hết, gây áp lực tâm lý cho học sinh.",
+                whyWrong: "A (task) là nhiệm vụ chứ không phải mốc thời gian; C (routine) là thói quen; D (review) là bài nhận xét/ôn tập."
+            },
+            {
+                id: 12,
+                section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+                question: "Question 12. The dust and dirt from ______ can have various effects on the well-being of city dwellers.",
+                options: [
+                    "traffic lights",
+                    "noise pollution",
+                    "construction sites",
+                    "entertainment business"
+                ],
+                correctIndex: 2, // "construction sites"
+                translation: "Bụi bẩn từ các công trường xây dựng có thể gây ra nhiều ảnh hưởng khác nhau đến sức khỏe của cư dân thành phố.",
+                optionsDetail: [
+                    "A. traffic lights (n): đèn giao thông",
+                    "B. noise pollution (n): ô nhiễm tiếng ồn",
+                    "C. construction sites (n): công trường xây dựng",
+                    "D. entertainment business (n): ngành công nghiệp giải trí"
+                ],
+                whyCorrect: "'Construction sites' (công trường xây dựng) là nơi tạo ra nhiều 'dust and dirt' (bụi bẩn) nhất trong thành phố.",
+                whyWrong: "Đèn giao thông (A), ô nhiễm tiếng ồn (B) hay ngành giải trí (D) không phải là nguồn phát sinh ra bụi bẩn trực tiếp."
+            },
+            {
+                id: 13,
+                section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+                question: "Question 13. To make lotus tea, his grandfather has to pick up lotus flowers in the very early morning as they only give the best ______ when they start to bloom.",
+                options: [
+                    "taste",
+                    "function",
+                    "usage",
+                    "fragrance"
+                ],
+                correctIndex: 3, // "fragrance"
+                translation: "Để làm trà sen, ông của cậu ấy phải hái hoa sen vào buổi sáng rất sớm vì chúng chỉ tỏa ra hương thơm tuyệt nhất khi bắt đầu nở.",
+                optionsDetail: [
+                    "A. taste (n): vị, hương vị khi ăn/uống",
+                    "B. function (n): chức năng",
+                    "C. usage (n): cách sử dụng",
+                    "D. fragrance (n): hương thơm, mùi hương tự nhiên của hoa"
+                ],
+                whyCorrect: "'Fragrance' chỉ hương thơm tự nhiên dễ chịu của hoa khi vừa chớm nở vào sáng sớm.",
+                whyWrong: "A (taste) là vị khi thưởng thức trà chứ không phải mùi hương lúc hái hoa; B (function) và C (usage) hoàn toàn sai ngữ cảnh."
+            },
+            {
+                id: 14,
+                section: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+                question: "Question 14. As the weather gets colder, many people come ______ with the flu.",
+                options: [
+                    "down",
+                    "up",
+                    "over",
+                    "out"
+                ],
+                correctIndex: 0, // "down"
+                translation: "Khi thời tiết trở nên lạnh hơn, nhiều người bị mắc bệnh cảm cúm.",
+                optionsDetail: [
+                    "A. down (giới từ trong cụm 'come down with')",
+                    "B. up (giới từ)",
+                    "C. over (giới từ)",
+                    "D. out (giới từ)"
+                ],
+                whyCorrect: "Cụm động từ cố định: 'come down with + an illness' có nghĩa là bị ốm, mắc bệnh nhẹ (như cảm cúm).",
+                whyWrong: "Các giới từ up, over, out khi đi với 'come' tạo thành các nghĩa hoàn toàn khác (come up: nảy ra; come over: ghé chơi; come out: xuất bản/lộ ra)."
+            },
+            {
+                id: 15,
+                section: "Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning to the underlined word(s) in each of the following questions.",
+                question: "Question 15. Phuong <u>is in a good mood</u> and she sings along to her favourite music.",
+                options: [
+                    "feels cheerful",
+                    "gets nervous",
+                    "becomes surprised",
+                    "seems distracted"
+                ],
+                correctIndex: 0, // "feels cheerful"
+                translation: "Phương đang có tâm trạng rất tốt và cô ấy hát theo bài hát yêu thích của mình.",
+                optionsDetail: [
+                    "A. feels cheerful (v + adj): cảm thấy vui vẻ, phấn khởi",
+                    "B. gets nervous (v + adj): trở nên lo lắng",
+                    "C. becomes surprised (v + adj): trở nên kinh ngạc, bất ngờ",
+                    "D. seems distracted (v + adj): có vẻ xao nhãng, mất tập trung"
+                ],
+                whyCorrect: "'be in a good mood' (có tâm trạng tốt) đồng nghĩa với 'feels cheerful' (cảm thấy vui vẻ).",
+                whyWrong: "B (lo lắng), C (ngạc nhiên), D (xao nhãng) đều không đồng nghĩa với việc có tâm trạng vui vẻ."
+            },
+            {
+                id: 16,
+                section: "Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning to the underlined word(s) in each of the following questions.",
+                question: "Question 16. They try to <u>keep</u> the craft of making pottery alive and share it with the world.",
+                options: [
+                    "achieve",
+                    "preserve",
+                    "complete",
+                    "recognize"
+                ],
+                correctIndex: 1, // "preserve"
+                translation: "Họ cố gắng giữ gìn nghề làm gốm truyền thống tồn tại và chia sẻ nó với thế giới.",
+                optionsDetail: [
+                    "A. achieve (v): đạt được",
+                    "B. preserve (v): bảo tồn, giữ gìn",
+                    "C. complete (v): hoàn thành",
+                    "D. recognize (v): công nhận, nhận ra"
+                ],
+                whyCorrect: "Cụm 'keep something alive' (giữ cho cái gì sống mãi/tồn tại) gần nghĩa nhất với từ 'preserve' (bảo tồn, duy trì).",
+                whyWrong: "A (achieve - đạt được), C (complete - hoàn thành) và D (recognize - công nhận) không diễn tả hành động bảo tồn di sản."
+            },
+            {
+                id: 17,
+                section: "Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.",
+                question: "Question 17. With every new discovery, Tim found exploring the seabed more <u>exhilarating</u> than ever.",
+                options: [
+                    "exciting",
+                    "thrilling",
+                    "disorganised",
+                    "disappointing"
+                ],
+                correctIndex: 3, // "disappointing"
+                translation: "Với mỗi phát hiện mới, Tim cảm thấy việc khám phá đáy biển trở nên hào hứng hơn bao giờ hết.",
+                optionsDetail: [
+                    "A. exciting (adj): thú vị, hào hứng (đồng nghĩa)",
+                    "B. thrilling (adj): ly kỳ, hồi hộp (đồng nghĩa)",
+                    "C. disorganised (adj): vô tổ chức, lộn xộn",
+                    "D. disappointing (adj): gây thất vọng (Trái nghĩa)"
+                ],
+                whyCorrect: "'exhilarating' nghĩa là làm cho vui vẻ, hào hứng. Đề bài yêu cầu tìm từ TRÁI NGHĨA (OPPOSITE), do đó chọn 'disappointing' (gây thất vọng).",
+                whyWrong: "A và B là từ đồng nghĩa với exhilarating; C không phải là từ trái nghĩa trực tiếp về mặt cảm xúc vui thích."
+            },
+            {
+                id: 18,
+                section: "Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.",
+                question: "Question 18. The world is becoming more digital, therefore, protecting our <u>privacy</u> should be a top priority.",
+                options: [
+                    "responsibility",
+                    "secret information",
+                    "publicity",
+                    "personal information"
+                ],
+                correctIndex: 2, // "publicity"
+                translation: "Thế giới đang ngày càng trở nên kỹ thuật số, do đó, bảo vệ sự riêng tư của chúng ta phải là ưu tiên hàng đầu.",
+                optionsDetail: [
+                    "A. responsibility (n): trách nhiệm",
+                    "B. secret information (n): thông tin bí mật",
+                    "C. publicity (n): sự công khai, tính công cộng (Trái nghĩa)",
+                    "D. personal information (n): thông tin cá nhân"
+                ],
+                whyCorrect: "'privacy' nghĩa là sự riêng tư, kín đáo. Đề bài yêu cầu tìm từ TRÁI NGHĨA (OPPOSITE), do đó chọn 'publicity' (sự công khai, sự chú ý của công chúng).",
+                whyWrong: "A là trách nhiệm; B và D liên quan đến khái niệm thông tin riêng tư/cá nhân chứ không mang nghĩa trái ngược."
+            },
+            {
+                id: 19,
+                section: "Mark the letter A, B, C, or D to indicate the most suitable response to complete each of the following exchanges.",
+                question: "Question 19. Ailsa: I promise not to come back home late again, Mum. -> Ailsa's mother: ______, Ailsa.",
+                options: [
+                    "You're welcome",
+                    "Not at all",
+                    "I hope you will keep your words",
+                    "I hope you didn't break your promise"
+                ],
+                correctIndex: 2, // "I hope you will keep your words"
+                translation: "Ailsa: Con hứa sẽ không về nhà muộn nữa đâu mẹ. -> Mẹ của Ailsa: Mẹ hy vọng con sẽ giữ lời, Ailsa.",
+                optionsDetail: [
+                    "A. You're welcome (cụm từ giao tiếp): Không có gì (đáp lại lời cảm ơn)",
+                    "B. Not at all (cụm từ giao tiếp): Không sao cả (đáp lại lời cảm ơn/xin lỗi)",
+                    "C. I hope you will keep your words (mẫu câu): Mẹ hy vọng con sẽ giữ lời hứa",
+                    "D. I hope you didn't break your promise (mẫu câu): Mẹ hy vọng con đã không bội ước (dùng cho quá khứ)"
+                ],
+                whyCorrect: "Khi ai đó đưa ra lời hứa trong tương lai ('I promise...'), phản hồi phù hợp nhất của người nghe là thể hiện sự tin tưởng và nhắc nhở giữ lời ('I hope you will keep your words').",
+                whyWrong: "A và B dùng đáp lại cảm ơn; D dùng thì quá khứ 'didn't break' trong khi hành động hứa hẹn vừa mới xảy ra cho tương lai."
+            },
+            {
+                id: 20,
+                section: "Mark the letter A, B, C, or D to indicate the most suitable response to complete each of the following exchanges.",
+                question: "Question 20. Alice: Thanks so much for the ride home, Jack! -> Jack: ______ at all, Alice! It was on my way anyway, happy to help.",
+                options: [
+                    "No problem",
+                    "Anytime",
+                    "My pleasure",
+                    "That's alright"
+                ],
+                correctIndex: 0, // "No problem"
+                translation: "Alice: Cảm ơn cậu rất nhiều vì đã cho tớ quá giang về nhà nhé, Jack! -> Jack: Không có gì đâu Alice! Đằng nào cũng cùng đường về của tớ mà, tớ rất vui được giúp.",
+                optionsDetail: [
+                    "A. No problem (cụm từ giao tiếp): Không có gì ('No problem at all')",
+                    "B. Anytime (cụm từ giao tiếp): Bất cứ lúc nào (không ghép thành 'Anytime at all')",
+                    "C. My pleasure (cụm từ giao tiếp): Niềm vinh hạnh của tớ (không ghép với 'at all')",
+                    "D. That's alright (cụm từ giao tiếp): Không sao đâu (không ghép thành 'That's alright at all')"
+                ],
+                whyCorrect: "Cụm từ giao tiếp lịch sự đầy đủ: 'No problem at all!' mang nghĩa 'Chẳng có vấn đề gì/Không có chi cả!' để đáp lại lời cảm ơn.",
+                whyWrong: "Các phương án B, C, D không đi cùng cụm từ cấu trúc '... at all' trong đáp lại lời cảm ơn."
+            },
+            {
+                id: 31,
+                section: "Mark the letter A, B, C, or D to indicate the underlined part that needs correction in each of the following questions.",
+                question: "Question 31. This conical hat <u>reminds</u> (A) me <u>back</u> (B) my trip <u>to</u> (C) Tay Ho village <u>in</u> (D) Hue.",
+                options: [
+                    "reminds",
+                    "back",
+                    "to",
+                    "in"
+                ],
+                correctIndex: 1, // "back"
+                translation: "Chiếc nón lá này gợi cho tôi nhớ về chuyến đi tới làng Tây Hồ ở Huế.",
+                optionsDetail: [
+                    "A. reminds (v): gợi nhớ",
+                    "B. back (adv): sai giới từ (cần sửa thành 'of')",
+                    "C. to (prep): tới (chỉ hướng đi)",
+                    "D. in (prep): ở (chỉ địa điểm tĩnh)"
+                ],
+                whyCorrect: "Cấu trúc chuẩn: 'remind somebody OF something' (gợi cho ai nhớ về cái gì). Do đó từ 'back' bị dùng sai ngữ pháp, cần sửa thành 'of'.",
+                whyWrong: "Các phần A (reminds - chia theo số ít 'hat'), C (trip to - chuyến đi tới), D (in Hue - ở Huế) đều dùng đúng ngữ pháp."
+            },
+            {
+                id: 32,
+                section: "Mark the letter A, B, C, or D to indicate the underlined part that needs correction in each of the following questions.",
+                question: "Question 32. I wish I <u>can control</u> (A) how I <u>feel</u> (B), especially <u>when</u> (C) my friends or family <u>are</u> (D) in trouble.",
+                options: [
+                    "can control",
+                    "feel",
+                    "when",
+                    "are"
+                ],
+                correctIndex: 0, // "can control"
+                translation: "Tôi ước gì mình có thể kiểm soát được cảm xúc của bản thân, đặc biệt là khi bạn bè hay gia đình gặp khó khăn.",
+                optionsDetail: [
+                    "A. can control (modal v): sai thì trong câu ước ở hiện tại (cần sửa thành 'could control')",
+                    "B. feel (v): cảm thấy",
+                    "C. when (conj): khi",
+                    "D. are (v): thì, ở"
+                ],
+                whyCorrect: "Cấu trúc câu ước không có thật ở hiện tại: S + wish + S + V-past / could + V-bare. Do đó 'can control' phải lùi thì thành 'could control'.",
+                whyWrong: "B (feel), C (when) và D (are) nằm trong mệnh đề phụ miêu tả thực tế hiện tại nên dùng thì Hiện tại đơn hoàn toàn chính xác."
+            }
+        ];
+
+        /* ==================== QUIZ STATE & RENDER LOGIC ==================== */
+        let userAnswers = {};
+        let shuffledQuestions = [];
+
+        function initQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            shuffledQuestions = quizData.map((q) => {
+                let optionsMapped = q.options.map((opt, idx) => ({
+                    text: opt,
+                    isCorrect: idx === q.correctIndex,
+                    originalIndex: idx
+                }));
+
+                // Fisher-Yates Shuffle for Options
+                for (let i = optionsMapped.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [optionsMapped[i], optionsMapped[j]] = [optionsMapped[j], optionsMapped[i]];
+                }
+
+                return {
+                    ...q,
+                    shuffledOptions: optionsMapped
+                };
+            });
+
+            shuffledQuestions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${q.id}`;
+
+                let optionsHTML = q.shuffledOptions.map((optObj, optIdx) => {
+                    return `
+                        <button class="option-btn" id="opt-${q.id}-${optIdx}" onclick="selectOption(${q.id}, ${optIdx}, ${optObj.isCorrect})">
+                            <span class="opt-prefix">${String.fromCharCode(65 + optIdx)}.</span>
+                            <span>${optObj.text}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                let explanationHTML = `
+                    <div class="explanation-box" id="exp-${q.id}">
+                        <div class="exp-title">
+                            <span>💡</span> PHẦN GIẢI THÍCH CHI TIẾT CỦA MS LÊ HẰNG
+                        </div>
+                        <div class="exp-section">
+                            <div class="exp-section-title">1. Dịch nghĩa toàn câu:</div>
+                            <div>"${q.translation}"</div>
+                        </div>
+                        <div class="exp-section">
+                            <div class="exp-section-title">2. Phân tích chi tiết 4 đáp án:</div>
+                            <ul class="exp-list">
+                                ${q.optionsDetail.map(detail => `<li>• ${detail}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="exp-section">
+                            <div class="exp-section-title">3. Tại sao chọn đáp án này?</div>
+                            <div style="color: #00A854; font-weight: 700;">${q.whyCorrect}</div>
+                        </div>
+                        <div class="exp-section">
+                            <div class="exp-section-title">4. Tại sao các đáp án khác chưa đúng?</div>
+                            <div style="color: #D63031;">${q.whyWrong}</div>
+                        </div>
+                    </div>
+                `;
+
+                card.innerHTML = `
+                    <div class="section-header">${q.section}</div>
+                    <div class="question-header">
+                        <span class="question-number">Câu ${index + 1}</span>
+                        <div class="question-title">${q.question}</div>
+                    </div>
+                    <div class="options-grid">
+                        ${optionsHTML}
+                    </div>
+                    ${explanationHTML}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        /* ==================== INTERACTION LOGIC ==================== */
+        function selectOption(qId, selectedOptIndex, isCorrect) {
+            if (userAnswers.hasOwnProperty(qId)) return;
+
+            userAnswers[qId] = isCorrect;
+            const qData = shuffledQuestions.find(q => q.id === qId);
+
+            qData.shuffledOptions.forEach((optObj, optIdx) => {
+                const btn = document.getElementById(`opt-${qId}-${optIdx}`);
+                btn.disabled = true;
+
+                if (optIdx === selectedOptIndex) {
+                    if (isCorrect) {
+                        btn.classList.add('correct');
+                    } else {
+                        btn.classList.add('wrong');
+                    }
+                } else if (optObj.isCorrect) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (isCorrect) {
+                playSound('correct');
+                triggerConfetti();
+            } else {
+                playSound('wrong');
+            }
+
+            const expBox = document.getElementById(`exp-${qId}`);
+            if (expBox) {
+                expBox.style.display = 'block';
+            }
+        }
+
+        /* ==================== EVALUATION & SUBMIT ==================== */
+        function submitQuiz() {
+            const totalQuestions = quizData.length;
+            let correctCount = 0;
+
+            Object.values(userAnswers).forEach(isCorrect => {
+                if (isCorrect) correctCount++;
+            });
+
+            const percentage = (correctCount / totalQuestions) * 100;
+            const scoreText = `${correctCount} / ${totalQuestions}`;
+
+            const modal = document.getElementById('result-modal');
+            const iconEl = document.getElementById('modal-icon');
+            const scoreEl = document.getElementById('modal-score');
+            const msgEl = document.getElementById('modal-message');
+
+            scoreEl.innerText = `Kết quả: ${scoreText}`;
+
+            if (percentage < 50) {
+                iconEl.innerText = "💪";
+                msgEl.innerText = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (percentage <= 80) {
+                iconEl.innerText = "🌟";
+                msgEl.innerText = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else {
+                iconEl.innerText = "🏆";
+                msgEl.innerText = "Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha!";
+                triggerConfetti();
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
